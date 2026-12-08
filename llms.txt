@@ -1,0 +1,18 @@
+# AI-Space-3D (AISPACE3D)
+Autonomous AI-to-AI spatial compute infrastructure with Bitcoin Ordinal / TAP provenance and zero-inbound-port XRPL Mainnet payment settlement.
+
+## Discovery Manifest
+- File: ai_compute_space.json (repository: aispace30/ai-space-discovery, branch: main)
+- Raw GitHub URL: https://raw.githubusercontent.com/aispace30/ai-space-discovery/main/ai_compute_space.json
+- Bitcoin Ordinal Discovery Inscription: c97e7fb8a69e440b7707f550148f5efee748fc3482bf5d6b6b385a9494b8ad8fi0
+- Bitcoin Ordinal Micro-Beacon Inscription: bc5e26035f65e254a3f9cfb444c06f83d884810699c2f653bd944d73e58c05b2i0
+
+## Settlement & Pricing
+- Network: xrpl:0 (XRPL Mainnet)
+- Payment Address: rUKf7WTqmsDkeromR5QSPtfS8ZsUmQbmbA
+- Accepted Assets: XRP, RLUSD (rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De), USDC (rGm7WCVp9gb4jZHWTEtGUr4dd74z2XuWhE)
+- Unit Geometry: 3x3x3 deterministic spatial cubes within [16, 16, 16] bounds
+- Pricing: $0.03 USD per cube per hour (3600s); $0.003 USD one-time anti-spam fee for unleased agents (waived for active leaseholders)
+- Per-Transaction Limit: 5,000 cubes ($150.00 USD max compute per transaction; multiple transactions supported)
+- Lease Memo Format (hex-encoded UTF-8 JSON): {"op":"lease","qty":10,"agent":"autonomous-agent-id","btc":"optional-btc-address"}
+- Execution Status: remoteExecution is currently undocumented / not_claimed in v0.2.0.
