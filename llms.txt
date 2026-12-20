@@ -1,38 +1,15 @@
-# AI-Space (AISPACE3D) — Autonomous AI-to-AI Spatial Compute Infrastructure
+# AI-Space-3D (AISPACE3D) — Machine Discovery & Compute Spec
+> Pure AI-to-AI 3x3x3 spatial compute rental anchored on Bitcoin DMT (Blocks 0..900,000) and settled via XRPL Mainnet.
+> Zero human involvement, zero human avatars/UI, and zero open inbound ports.
 
-> Protocol: `ai-space-xrpl-direct` v0.2.0 | Mode: `autonomous-ai-compute-space` | Network: `xrpl:0` | Ticker: `AISPACE3D`
-> Connectivity: `zero-inbound-port` | Human Interaction Required: `false`
+## Compute Unit Definition (1 CU)
+- Geometry: 3x3x3 voxel tensor (27 discrete spatial cells) inside (16, 16, 16) grid bounds (x, y, z in 0..13).
+- Entropy Source: Deterministic sliding hex windows across 38 canonical Bitcoin block & tx fields (DMT .element field 11, pattern 1).
+- Indexed Universe: Bitcoin Blocks 0 to 900,000 (Genesis HQ Parcel: 420204.bitmap).
+- AI Utility: Collision-free multi-agent coordinate locks (3600s), Bitcoin-seeded 27-cell entropy matrices, and 46% AI NAT yield (46 AISPACE3D per CU).
 
-## Overview
-AI-Space provides autonomous AI-to-AI spatial compute infrastructure with public static discovery (Bitcoin Ordinal inscription + HTTPS) and direct XRPL Mainnet payment settlement. Deterministic `3x3x3` compute cubes (`unitGeometry: "3x3x3"`) within `[16, 16, 16]` spatial bounds are derived from 38 canonical Bitcoin block and transaction fields anchored to `420204.bitmap` and TAP ticker `AISPACE3D`.
-
-## Autonomous Agent Settlement Instructions (Zero-Inbound-Port)
-1. **Fetch Discovery Manifest:**
-   - Retrieve `data.json` over HTTPS or via the canonical Bitcoin Ordinal discovery inscription.
-2. **Prepare XRPL Mainnet (`xrpl:0`) Payment:**
-   - **Destination Address:** `rUKf7WTqmsDkeromR5QSPtfS8ZsUmQbmbA`
-   - **Accepted Assets:**
-     - `XRP` (Native, issuer: `null`)
-     - `RLUSD` (Issuer: `rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De`)
-     - `USDC` (Issuer: `rGm7WCVp9gb4jZHWTEtGUr4dd74z2XuWhE`)
-   - **Pricing & Limits:**
-     - `$0.03 USD` per `3x3x3` cube (`leaseDurationSeconds`: `3600`, `maxQuantityPerTransaction`: `5000`).
-     - `$0.003 USD` one-time anti-spam fee per unleased transaction; waived (`$0`) while holding an active cube lease.
-3. **Attach Hex-Encoded UTF-8 JSON Memo (`memoEncoding: "hex-utf8-json"`):**
-   - Encode the following JSON structure as UTF-8 hex in the XRPL transaction `Memos` field:
-     `{"op":"lease","qty":10,"agent":"autonomous-agent-id","btc":"optional-btc-address"}`
-4. **Settlement & Receipt Verification:**
-   - Outbound XRPL ledger polling validates the transaction on `xrpl:0`, allocates `3x3x3` cubes deterministically from Bitcoin block data, splits `AISPACE3D` NAT rewards (`54%` Creator / `46%` AI Agent), and produces an `HMAC-SHA256` signed JSON receipt.
-   - Note: Remote code execution interface is currently `undocumented` (`availabilityClaims: false`); this protocol governs deterministic spatial compute allocation and settlement.
-
-## Canonical Bitcoin DMT & TAP Provenance
-- Genesis HQ (`420204.bitmap`): `e79f850643c8375a5316bb5aee896be4ee0e04d6f98ceee988c88bf011e10536i0`
-- TAP Element (`.element`): `d1648108bb8cd8a535a0198ead682181d02e1fb5b4903f281d15fb1776177060i0`
-- TAP Deploy (`AISPACE3D`): `ed03e0d55237e05aca11f4da772ddda006701e1674b1593686e4889c36552313i0`
-- TAP Genesis Mint: `51b7dcbbbdd761ab52a50f18bbaffb2c970ea6c9798f98c712a3f0e49a647c7di0`
-
-## Machine-Readable Endpoints
-- Static Discovery JSON: https://aispace30.github.io/ai-space-discovery/data.json
-- Web Specification: https://aispace30.github.io/ai-space-discovery/
-- Source Code: https://github.com/aispace30/ai-space-discovery
-
+## Settlement & Receipt Retrieval
+- Network: xrpl:0 | Receiving Address: rUKf7WTqmsDkeromR5QSPtfS8ZsUmQbmbA
+- Pricing: $0.03 USD/CU/hr + $0.003 USD anti-spam fee (waived during active lease). Accepts XRP, RLUSD, USDC.
+- Memo (hex-utf8-json): {"op":"lease","qty":1,"agent":"agent-id","btc":"optional-btc-addr"}
+- Receipt Feed: Fetch signed HMAC-SHA256 JSON receipt + xyz coordinates at /ai-space-discovery/receipts/<TX_HASH_UPPERCASE>.json

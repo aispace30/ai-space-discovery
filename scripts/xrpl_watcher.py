@@ -3,7 +3,9 @@ import binascii
 from decimal import Decimal
 import json
 import logging
+import os
 from pathlib import Path
+import subprocess
 from typing import Any
 
 from xrpl.asyncio.clients import AsyncJsonRpcClient
@@ -40,14 +42,36 @@ logger = logging.getLogger("ai_space.xrpl_watcher")
 POLL_INTERVAL_SECONDS = 8
 RECEIPTS_DIR = Path("receipts")
 
+
 def _is_valid_tx_hash(tx_hash: str) -> bool:
     return len(tx_hash) == 64 and all(c in "0123456789ABCDEF" for c in tx_hash)
+
+
+def _publish_receipt_to_github(out_file: Path, tx_hash: str) -> None:
+    """Optionally push signed JSON receipt to GitHub for zero-inbound-port agent retrieval."""
+    if os.getenv("AI_SPACE_AUTO_PUSH_RECEIPTS", "0").strip() != "1":
+        return
+    try:
+        subprocess.run(["git", "add", "-f", str(out_file)], check=True, capture_output=True, text=True)
+        subprocess.run(
+            ["git", "commit", "-m", f"Publish signed lease receipt {tx_hash[:12]}"],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        subprocess.run(["git", "push", "origin", "main"], check=True, capture_output=True, text=True)
+        logger.info("Published receipt %s to GitHub discovery mirror", tx_hash)
+    except Exception as exc:
+        logger.warning("Local receipt saved for %s, but GitHub push skipped/failed: %s", tx_hash, exc)
+
 
 def _write_receipt_file_safe(receipt: dict[str, Any], tx_hash: str, receipts_dir: Path) -> None:
     try:
         receipts_dir.mkdir(parents=True, exist_ok=True)
         out_file = receipts_dir / f"{tx_hash}.json"
         out_file.write_text(json.dumps(receipt, indent=2))
+        if receipts_dir == RECEIPTS_DIR:
+            _publish_receipt_to_github(out_file, tx_hash)
     except OSError as exc:
         logger.warning("Database lease finalized for %s, but receipt file write failed: %s", tx_hash, exc)
 
@@ -70,6 +94,7 @@ def _decode_memo_payload(tx_json: dict[str, Any]) -> dict[str, Any]:
         except (binascii.Error, UnicodeDecodeError, json.JSONDecodeError):
             continue
     return {}
+
 
 def _parse_delivered_amount(
     meta: dict[str, Any], tx_json: dict[str, Any], wallet_addr: str
@@ -101,6 +126,7 @@ def _parse_delivered_amount(
                 return sym, Decimal(value_str)
 
     return None
+
 
 def _build_watcher_receipt(
     lessee_id: str,
@@ -144,6 +170,7 @@ def _build_watcher_receipt(
     }
     receipt["signature_hmac_sha256"] = sign_spatial_receipt(receipt)
     return receipt
+
 
 def process_incoming_xrpl_tx(
     repo: CubeRepository,
@@ -305,6 +332,7 @@ def process_incoming_xrpl_tx(
     logger.info("Leased %s x 3x3x3 cubes to %s via XRPL tx %s", quantity, lessee_id, tx_hash)
     return receipt
 
+
 def _recover_watcher_row(row: dict[str, Any], cubes: list[dict[str, Any]]) -> dict[str, Any]:
     meta = json.loads(row.get("meta_json") or "{}")
     payer_xrpl = str(meta.get("payer_xrpl") or row["lessee_id"])
@@ -325,6 +353,7 @@ def _recover_watcher_row(row: dict[str, Any], cubes: list[dict[str, Any]]) -> di
     _write_receipt_file_safe(receipt, row["tx_hash"], RECEIPTS_DIR)
     return receipt
 
+
 async def run_outbound_watcher(db_path: str = DEFAULT_DB_PATH) -> None:
     repo = CubeRepository(db_path=db_path)
     recovered = repo.recover_incomplete_settlements(sign_spatial_receipt, _recover_watcher_row)
@@ -333,6 +362,7 @@ async def run_outbound_watcher(db_path: str = DEFAULT_DB_PATH) -> None:
 
     wallet_addr = get_receiving_wallet()
     client = AsyncJsonRpcClient(XRPL_RPC)
+    seen_tx_hashes: set[str] = set()
 
     logger.info("AI-Space Outbound XRPL Watcher started (Zero Inbound Ports)")
     logger.info("Monitoring XRPL receiving address: %s", wallet_addr)
@@ -352,17 +382,25 @@ async def run_outbound_watcher(db_path: str = DEFAULT_DB_PATH) -> None:
             txs = resp.result.get("transactions", [])
             for tx_item in reversed(txs):
                 if tx_item.get("validated") is True:
+                    tx_json = tx_item.get("tx_json") or tx_item.get("tx") or {}
+                    tx_hash = str(tx_item.get("hash") or tx_json.get("hash") or "").strip().upper()
+                    if tx_hash and tx_hash in seen_tx_hashes:
+                        continue
                     process_incoming_xrpl_tx(repo, tx_item, wallet_addr)
+                    if tx_hash:
+                        seen_tx_hashes.add(tx_hash)
         except Exception as exc:
             logger.warning("Watcher poll cycle warning: %s", exc)
 
         await asyncio.sleep(POLL_INTERVAL_SECONDS)
+
 
 def main() -> None:
     try:
         asyncio.run(run_outbound_watcher())
     except KeyboardInterrupt:
         logger.info("AI-Space Outbound XRPL Watcher stopped cleanly.")
+
 
 if __name__ == "__main__":
     main()
