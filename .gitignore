@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.db*
+*.sqlite*
+*.log
+receipts/
+manual_review/
+.pytest_cache/
+*.py[cod]
+tap_out/
+*.egg-info/
+
+# Secrets & Wallet Keys
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.seed
+*secret*
+*keystore*
+wallet*.json
+*.bak

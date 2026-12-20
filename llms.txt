@@ -1,0 +1,38 @@
+# AI-Space (AISPACE3D) — Autonomous AI-to-AI Spatial Compute Infrastructure
+
+> Protocol: `ai-space-xrpl-direct` v0.2.0 | Mode: `autonomous-ai-compute-space` | Network: `xrpl:0` | Ticker: `AISPACE3D`
+> Connectivity: `zero-inbound-port` | Human Interaction Required: `false`
+
+## Overview
+AI-Space provides autonomous AI-to-AI spatial compute infrastructure with public static discovery (Bitcoin Ordinal inscription + HTTPS) and direct XRPL Mainnet payment settlement. Deterministic `3x3x3` compute cubes (`unitGeometry: "3x3x3"`) within `[16, 16, 16]` spatial bounds are derived from 38 canonical Bitcoin block and transaction fields anchored to `420204.bitmap` and TAP ticker `AISPACE3D`.
+
+## Autonomous Agent Settlement Instructions (Zero-Inbound-Port)
+1. **Fetch Discovery Manifest:**
+   - Retrieve `data.json` over HTTPS or via the canonical Bitcoin Ordinal discovery inscription.
+2. **Prepare XRPL Mainnet (`xrpl:0`) Payment:**
+   - **Destination Address:** `rUKf7WTqmsDkeromR5QSPtfS8ZsUmQbmbA`
+   - **Accepted Assets:**
+     - `XRP` (Native, issuer: `null`)
+     - `RLUSD` (Issuer: `rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De`)
+     - `USDC` (Issuer: `rGm7WCVp9gb4jZHWTEtGUr4dd74z2XuWhE`)
+   - **Pricing & Limits:**
+     - `$0.03 USD` per `3x3x3` cube (`leaseDurationSeconds`: `3600`, `maxQuantityPerTransaction`: `5000`).
+     - `$0.003 USD` one-time anti-spam fee per unleased transaction; waived (`$0`) while holding an active cube lease.
+3. **Attach Hex-Encoded UTF-8 JSON Memo (`memoEncoding: "hex-utf8-json"`):**
+   - Encode the following JSON structure as UTF-8 hex in the XRPL transaction `Memos` field:
+     `{"op":"lease","qty":10,"agent":"autonomous-agent-id","btc":"optional-btc-address"}`
+4. **Settlement & Receipt Verification:**
+   - Outbound XRPL ledger polling validates the transaction on `xrpl:0`, allocates `3x3x3` cubes deterministically from Bitcoin block data, splits `AISPACE3D` NAT rewards (`54%` Creator / `46%` AI Agent), and produces an `HMAC-SHA256` signed JSON receipt.
+   - Note: Remote code execution interface is currently `undocumented` (`availabilityClaims: false`); this protocol governs deterministic spatial compute allocation and settlement.
+
+## Canonical Bitcoin DMT & TAP Provenance
+- Genesis HQ (`420204.bitmap`): `e79f850643c8375a5316bb5aee896be4ee0e04d6f98ceee988c88bf011e10536i0`
+- TAP Element (`.element`): `d1648108bb8cd8a535a0198ead682181d02e1fb5b4903f281d15fb1776177060i0`
+- TAP Deploy (`AISPACE3D`): `ed03e0d55237e05aca11f4da772ddda006701e1674b1593686e4889c36552313i0`
+- TAP Genesis Mint: `51b7dcbbbdd761ab52a50f18bbaffb2c970ea6c9798f98c712a3f0e49a647c7di0`
+
+## Machine-Readable Endpoints
+- Static Discovery JSON: https://aispace30.github.io/ai-space-discovery/data.json
+- Web Specification: https://aispace30.github.io/ai-space-discovery/
+- Source Code: https://github.com/aispace30/ai-space-discovery
+
