@@ -1,0 +1,44 @@
+{
+  "protocol": "ai-space-xrpl-direct",
+  "version": "0.2.0",
+  "mode": "autonomous-ai-compute-space",
+  "network": "xrpl:0",
+  "ticker": "AISPACE3D",
+  "bitmap_parcel_id": "e79f850643c8375a5316bb5aee896be4ee0e04d6f98ceee988c88bf011e10536i0",
+  "tap_elem_id": "d1648108bb8cd8a535a0198ead682181d02e1fb5b4903f281d15fb1776177060i0",
+  "tap_deploy_id": "ed03e0d55237e05aca11f4da772ddda006701e1674b1593686e4889c36552313i0",
+  "tap_mint_id": "51b7dcbbbdd761ab52a50f18bbaffb2c970ea6c9798f98c712a3f0e49a647c7di0",
+  "lessee_id": "rJYVKboj2MrjanWvq8w3P2m425rztRTNEV",
+  "payer_xrpl": "rJYVKboj2MrjanWvq8w3P2m425rztRTNEV",
+  "ai_btc": "UNSPECIFIED_BTC_ADDR",
+  "quantity": 1,
+  "unit_geometry": "3x3x3",
+  "spatial_bounds": [
+    16,
+    16,
+    16
+  ],
+  "lease_expires_at": 1797874566,
+  "xrpl_tx_hash": "AEDE3227484D2B3C72C89B6885AEADA94A9B5515DEF4722CB078D3F9BDEBD69C",
+  "settled_asset": "XRP",
+  "settled_amount": "0.05",
+  "creator_nat_54pct": 54,
+  "ai_nat_46pct": 46,
+  "cubes": [
+    {
+      "cube_id": "B0-HDR-0-0",
+      "block": 0,
+      "txid": "BLOCK_HEADER",
+      "field": 0,
+      "window": 0,
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "size": "3x3x3",
+      "cu": 1
+    }
+  ],
+  "signature_hmac_sha256": "5af72cd57002b2d24ac5606d679491dd853a126863abcb6f0ec02e98e381bca7"
+}
