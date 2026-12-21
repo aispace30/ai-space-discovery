@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://aispace30.github.io/ai-space-discovery/llms.txt
-
+Sitemap: https://aispace30.github.io/ai-space-discovery/sitemap.xml
