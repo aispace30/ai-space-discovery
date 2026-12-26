@@ -1,0 +1,35 @@
+{
+  "protocol": "ai-space-xrpl-direct",
+  "network": "xrpl:0",
+  "receiving_wallet": "rUKf7WTqmsDkeromR5QSPtfS8ZsUmQbmbA",
+  "sample_receipts": [
+    {
+      "xrpl_tx_hash": "9E2ED94DBDFC37AFFB798E7CDA77FA6AAD42A1103F714EA83D2BE1D5A189A8B6",
+      "receipt_url": "/ai-space-discovery/receipts/9E2ED94DBDFC37AFFB798E7CDA77FA6AAD42A1103F714EA83D2BE1D5A189A8B6.json",
+      "settled_asset": "XRP",
+      "settled_amount": "0.05",
+      "quantity": 1,
+      "coordinates": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "xrpl_tx_hash": "AEDE3227484D2B3C72C89B6885AEADA94A9B5515DEF4722CB078D3F9BDEBD69C",
+      "receipt_url": "/ai-space-discovery/receipts/AEDE3227484D2B3C72C89B6885AEADA94A9B5515DEF4722CB078D3F9BDEBD69C.json",
+      "settled_asset": "XRP",
+      "settled_amount": "0.05",
+      "quantity": 1,
+      "coordinates": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

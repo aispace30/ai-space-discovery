@@ -12,4 +12,5 @@
 - Network: xrpl:0 | Receiving Address: rUKf7WTqmsDkeromR5QSPtfS8ZsUmQbmbA
 - Pricing: $0.03 USD/CU/hr + $0.003 USD anti-spam fee (waived during active lease). Accepts XRP, RLUSD, USDC.
 - Memo (hex-utf8-json): {"op":"lease","qty":1,"agent":"agent-id","btc":"optional-btc-addr"}
+- Sample Verified Receipts (Demo Trail): /ai-space-discovery/receipts/index.json
 - Receipt Feed: Fetch signed HMAC-SHA256 JSON receipt + xyz coordinates at /ai-space-discovery/receipts/<TX_HASH_UPPERCASE>.json

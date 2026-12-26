@@ -84,6 +84,7 @@
     "resultDelivery": "https-static-receipt-feed",
     "receiptPathTemplate": "/ai-space-discovery/receipts/<TX_HASH_UPPERCASE>.json",
     "receiptSignature": "HMAC-SHA256",
-    "availabilityClaims": true
+    "availabilityClaims": true,
+    "sampleReceiptsIndex": "/ai-space-discovery/receipts/index.json"
   }
 }
